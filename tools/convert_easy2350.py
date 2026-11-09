@@ -16,10 +16,12 @@ import math
 import struct
 from pathlib import Path
 
-DEFAULT_PCB = Path(
-    "/home/sequoia/Software/boardroom/examples/easy2350/hw/easy2350/a/easy2350.kicad_pcb"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+# Default: a sibling checkout of the boardroom repo next to this one (override with --pcb).
+DEFAULT_PCB = (
+    REPO_ROOT.parent / "boardroom/examples/easy2350/hw/easy2350/a/easy2350.kicad_pcb"
 )
-DEFAULT_OUT_DIR = Path(__file__).resolve().parent.parent / "golden"
+DEFAULT_OUT_DIR = REPO_ROOT / "golden"
 SOURCE_COMMIT = "56d2bd8fcb94ff5f1137e66a203efa30dc7c91e4"
 PUBLISHED_AT = "2026-11-02T23:58:12Z"
 
